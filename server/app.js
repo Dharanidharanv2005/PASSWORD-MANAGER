@@ -1,18 +1,17 @@
-// server.js
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // Middlewares
 app.use(cors());
 app.use(bodyParser.json());
 
 // In-memory store
-const users = {};  // { email: password }
-const credentials = {};  // { email: [ { site, username, password } ] }
+const users = {};          // { email: password }
+const credentials = {};    // { email: [ { site, username, password } ] }
 
 // Register (Sign Up)
 app.post('/signup', (req, res) => {
@@ -53,10 +52,13 @@ app.post('/credentials/:email', (req, res) => {
   credentials[email].push({ site, username, password });
   res.json({ message: 'Credential saved' });
 });
-app.get('/',(req,res)=>{
-    res.send('helloworld')
-})
-// Start the server
+
+// Test route
+app.get('/', (req, res) => {
+  res.send('Hello World – Password Manager Backend is Running!');
+});
+
+// Start the server (ONLY ONE LISTEN)
 app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
+  console.log(`✅ Server running on port ${PORT}`);
 });
